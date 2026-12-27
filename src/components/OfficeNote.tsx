@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Check, Trash2 } from "lucide-react";
 import MicButton from "@/components/MicButton";
 import { composeNote } from "@/lib/work/noteText";
+import { cleanDictation } from "@/lib/work/dictation";
 import { addNote, deleteNote, toggleNote } from "@/lib/work/actions";
 import type { ActionResult, NoteView } from "@/lib/work/types";
 
@@ -26,6 +27,16 @@ export default function OfficeNote({ notes }: { notes: NoteView[] }) {
       } else setError(r.error);
     });
 
+  // Balsu įrašytas tekstas išvalomas: lieka tik medžiaga ar žinutė (be „pranešk biurui“, „ee“, „viskas, ačiū“).
+  const addVoice = (raw: string) => {
+    if (!raw) return;
+    const cleaned = cleanDictation(raw);
+    if (!cleaned) return setError("Neišgirdau, ką pranešti. Pabandykite dar kartą.");
+    setError("");
+    setText((prev) => (prev.trim() ? `${prev.trimEnd()}\n` : "") + cleaned);
+    setVoiceUsed(true);
+  };
+
   const send = () => {
     const composed = composeNote([], text);
     if ("error" in composed) return setError(composed.error);
@@ -37,7 +48,7 @@ export default function OfficeNote({ notes }: { notes: NoteView[] }) {
 
   return (
     <div>
-      <p className="mb-2 text-sm text-muted">Parašykite arba padiktuokite, ko reikia. Kiekius ir vienetus biuras suves pats.</p>
+      <p className="mb-2 text-sm text-muted">Parašykite arba padiktuokite, ko reikia. Balsu pasakytas tekstas išvalomas: lieka tik medžiaga ar žinutė, prieš siunčiant jį galite pataisyti.</p>
       <label htmlFor="office-note" className="sr-only">Pastaba biurui</label>
       <textarea
         id="office-note"
@@ -50,7 +61,7 @@ export default function OfficeNote({ notes }: { notes: NoteView[] }) {
       />
       {error && <p role="alert" className="mt-2 text-sm font-medium text-danger">{error}</p>}
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <MicButton large onError={setError} onText={(t) => { if (!t) return; setText((prev) => (prev ? prev + " " : "") + t); setVoiceUsed(true); }} />
+        <MicButton large onError={setError} onText={addVoice} />
         <button disabled={pending} onClick={send} className="min-h-14 rounded-2xl bg-accent text-lg font-semibold text-white active:bg-accent-dark disabled:opacity-60">
           {pending ? "Siunčiama..." : "Siųsti"}
         </button>
