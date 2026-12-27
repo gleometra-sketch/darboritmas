@@ -25,7 +25,7 @@ export type Plan = {
 };
 
 /** Mažiausias apmokamų darbuotojų skaičius (Paddle kainos kiekio minimumas). */
-export const MIN_SEATS = 3;
+export const MIN_SEATS = 1;
 /** Vietų skaičius nemokamo bandymo metu ir nemokamos prieigos (complimentary) atveju. Turi sutapti su 0023_seats.sql. */
 export const TRIAL_SEATS = 10;
 export const COMPLIMENTARY_SEATS = 1000;

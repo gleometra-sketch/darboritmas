@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { REFUND_DAYS } from "@/lib/legal";
-import { MIN_SEATS, PLANS } from "@/lib/plans";
+import { PLANS } from "@/lib/plans";
 
 export default function Pricing() {
   return (
@@ -8,7 +8,7 @@ export default function Pricing() {
       <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-24">
         <h2 className="font-display text-3xl font-bold tracking-tight sm:text-[44px]">Abonementai</h2>
         <p className="mb-8 mt-3 max-w-2xl text-lg text-muted sm:mb-12">
-          14 dienų išbandykite nemokamai su Pro plano funkcijomis, be banko kortelės. Kaina už vieną darbuotoją (nuo {MIN_SEATS} darbuotojų), be PVM. Planą keiskite bet kada.
+          14 dienų išbandykite nemokamai su Pro plano funkcijomis, be banko kortelės. Kaina už vieną darbuotoją, be PVM. Planą keiskite bet kada.
         </p>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] items-stretch gap-6">
           {PLANS.map((p) => (

@@ -1,6 +1,6 @@
 # Paddle mokėjimai ir planai
 
-Trys planai (Bazinis, Pro, Verslui), kaina **už vieną darbuotoją**, kiekis nuo 3. Paddle yra pardavėjas (Merchant of Record): jis renka PVM, išrašo sąskaitas ir tvarko kortelių duomenis, mes jų nematome. Planų turinys: `SAMATOS-IR-PLANAI.md`.
+Trys planai (Bazinis, Pro, Verslui), kaina **už vieną darbuotoją**, kiekis nuo 1. Paddle yra pardavėjas (Merchant of Record): jis renka PVM, išrašo sąskaitas ir tvarko kortelių duomenis, mes jų nematome. Planų turinys: `SAMATOS-IR-PLANAI.md`.
 
 ## Kaip tai veikia
 
@@ -14,7 +14,7 @@ Trys planai (Bazinis, Pro, Verslui), kaina **už vieną darbuotoją**, kiekis nu
 
 1. Sukurkite Paddle **sandbox** paskyrą.
 2. Supabase SQL Editor paleiskite `0021_paddle.sql`, `0022_plans.sql` ir `0023_seats.sql` (šia tvarka, po 0020).
-3. Paddle → **Catalog → Products**: trys produktai (Bazinis, Pro, Verslui), kiekvienas su dviem kainomis: **1 mėn.** ir **1 m.** (3 / 30, 5 / 50, 8 / 80 €, **kaina už vieną darbuotoją**). Kiekvienai kainai leiskite **kiekį: mažiausiai 3, daugiausiai 500**.
+3. Paddle → **Catalog → Products**: trys produktai (Bazinis, Pro, Verslui), kiekvienas su dviem kainomis: **1 mėn.** ir **1 m.** (3 / 30, 5 / 50, 8 / 80 €, **kaina už vieną darbuotoją**). Kiekvienai kainai leiskite **kiekį: mažiausiai 1, daugiausiai 500**.
 4. Paddle → **Developer tools → Authentication**: sukurkite **API raktą** (leidimai: transakcijos, prenumeratos, klientų portalo sesijos, klientai ir **nuolaidos (discount.read)**, kad veiktų nuolaidų kodai) ir **client-side token** (`test_...`).
 5. Paddle → **Developer tools → Notifications → New destination**: URL `https://JŪSŲ-ADRESAS/api/paddle/webhook`, įvykiai: `subscription.created`, `subscription.activated`, `subscription.updated`, `subscription.trialing`, `subscription.past_due`, `subscription.paused`, `subscription.resumed`, `subscription.canceled`, `transaction.completed`, `transaction.payment_failed`. Nukopijuokite **Secret key**.
 6. Paddle → **Checkout → Checkout settings**: **Default payment link** nustatykite į `https://JŪSŲ-ADRESAS/valdymas/abonementas`.

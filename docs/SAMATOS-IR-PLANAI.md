@@ -1,6 +1,6 @@
 # Planai, limitai ir naudojimo skaitiklis
 
-Trys planai. Kainos eurais **be PVM**, už vieną darbuotoją (mažiausiai 3 darbuotojai); PVM prideda Paddle. Tai **pradinė hipotezė**, kurią reikia patikrinti su tikrais klientais; kainas ir limitus galima keisti (žr. „Kaip pakeisti“).
+Trys planai. Kainos eurais **be PVM**, už vieną darbuotoją (mažiausiai 1 darbuotojas); PVM prideda Paddle. Tai **pradinė hipotezė**, kurią reikia patikrinti su tikrais klientais; kainas ir limitus galima keisti (žr. „Kaip pakeisti“).
 
 | | Bazinis | Pro | Verslui |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Bandymo laikotarpis (14 d.) = **Pro** funkcijos ir limitai. Nemokama prieiga (`c
 
 ## Darbuotojų vietos
 
-Apmokamas darbuotojų skaičius (nuo 3) yra **vietų limitas**: klientas negali pakviesti daugiau narių, nei apmokėjo.
+Apmokamas darbuotojų skaičius (nuo 1) yra **vietų limitas**: klientas negali pakviesti daugiau narių, nei apmokėjo.
 
 - **Vieta** = aktyvus narys arba laukiantis pakvietimas, **įskaitant administratorius ir direktorių**. Pašalintas narys vietos neužima.
 - Limitas: apmokėta prenumerata = `subscriptions.seats`; nemokamas bandymas = **10** vietų; nemokama prieiga (`complimentary`) = 1000.

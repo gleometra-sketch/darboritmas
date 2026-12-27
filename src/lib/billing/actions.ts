@@ -28,7 +28,7 @@ function paddleErrorText(status: number, code: string, detail: string): string {
   else if (status === 404 || code === "entity_not_found") hint = "Paddle nerado objekto. Patikrinkite kainos ID (turi būti pri_..., ne pro_...) ir ar jis iš sandbox, kai PADDLE_ENV=sandbox.";
   else if (code.includes("default_checkout_url")) hint = "Paddle → Checkout → Checkout settings: nustatykite Default payment link (pvz. https://jūsų-adresas/valdymas/abonementas).";
   else if (code.includes("discount")) hint = "Paddle nepriėmė nuolaidos kodo (netinka planui, pasibaigęs ar pasiektas limitas). Pabandykite be kodo ar kitą kodą.";
-  else if (status >= 400 && status < 500) hint = "Paddle atmetė užklausą. Patikrinkite kainos nustatymus (kiekis: mažiausiai 3, daugiausiai 500).";
+  else if (status >= 400 && status < 500) hint = "Paddle atmetė užklausą. Patikrinkite kainos nustatymus (kiekis: mažiausiai 1, daugiausiai 500).";
   return tail ? `${hint} (Paddle: ${tail})` : hint;
 }
 
