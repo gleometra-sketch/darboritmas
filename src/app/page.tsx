@@ -7,8 +7,8 @@ import Pricing from "@/components/marketing/Pricing";
 import { getLegal } from "@/lib/legal";
 
 export const metadata: Metadata = {
-  title: "Darbų planavimas ir darbo laiko apskaita",
-  description: "Planuokite darbus objektuose, žymėkite darbuotojų laiką telefone ir valdykite medžiagų užsakymus. Išbandykite 14 dienų nemokamai.",
+  title: "Darbų planavimo ir darbo laiko apskaitos programa",
+  description: "Planuokite darbus objektuose, valdykite darbuotojų grafikus, žymėkite darbo laiką telefone ir užsakykite medžiagas vienoje sistemoje. Išbandykite 14 dienų nemokamai.",
   alternates: { canonical: "/" },
 };
 
@@ -20,7 +20,7 @@ const softwareSchema = {
   operatingSystem: "Web",
   inLanguage: "lt-LT",
   url: siteUrl(),
-  description: "Darbų objektuose planavimo, darbo laiko apskaitos ir medžiagų užsakymų programa komandoms.",
+  description: "Darbų planavimo, darbuotojų darbo laiko apskaitos, objektų valdymo ir medžiagų užsakymų programa komandoms.",
 };
 
 const bars = [
@@ -48,13 +48,13 @@ export default function Landing() {
       <main>
         <section className="flex flex-wrap items-stretch">
           <div className="box-border flex-[1_1_480px] bg-accent px-5 pb-14 pt-12 text-white sm:px-14 sm:pb-24 sm:pt-20">
-            <p className="mb-6 inline-block rounded-lg bg-navy px-3.5 py-2 text-sm font-semibold">Darbo objektų kalendorius ir laiko apskaita</p>
+            <p className="mb-6 inline-block rounded-lg bg-navy px-3.5 py-2 text-sm font-semibold">Darbų planavimas ir darbo laiko apskaita</p>
             <h1 className="mb-6 font-display text-[34px] font-bold leading-[1.06] tracking-[-0.025em] sm:text-6xl">
-              Visi objektai viename kalendoriuje. Kiekviena valanda –{" "}
-              <span className="rounded-lg bg-navy px-3">apskaityta.</span>
+              Darbų planavimo ir darbo laiko apskaitos programa jūsų komandai
+
             </h1>
             <p className="mb-7 max-w-[540px] text-lg leading-relaxed sm:mb-9 sm:text-xl">
-              Planuokite darbus objektuose, leiskite darbuotojams telefone žymėti laiką ir užsakyti medžiagas. Be Excel lentelių ir skambučių.
+              Planuokite darbus objektuose, valdykite darbuotojų grafikus, žymėkite darbo laiką telefone ir užsakykite reikalingas medžiagas vienoje sistemoje. Be Excel lentelių ir bereikalingų skambučių.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <Link href="/registracija" className="rounded-xl bg-white px-7 py-4 text-center text-lg font-semibold text-navy hover:bg-surface">Išbandyti DarboRitmą</Link>
@@ -81,7 +81,7 @@ export default function Landing() {
 
         <section className="flex flex-wrap text-white">
           <div className="box-border flex flex-[1_1_480px] items-center bg-accent px-5 py-12 sm:px-14 sm:py-[72px]">
-            <h2 className="max-w-[640px] font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-[44px]">Sudėliokite komandos darbus į vieną ritmą.</h2>
+            <h2 className="max-w-[640px] font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-[44px]">Visi komandos darbai, objektai ir darbo laikas – vienoje vietoje.</h2>
           </div>
           <div className="box-border flex flex-[1_1_360px] items-center bg-brand-red px-5 py-10 sm:px-14 sm:py-[72px]">
             <Link href="/registracija" className="w-full rounded-xl bg-white px-8 py-[18px] text-center text-lg font-semibold text-navy hover:bg-surface sm:w-auto">Išbandyti DarboRitmą</Link>
