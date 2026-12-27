@@ -45,3 +45,14 @@ test("correctTranscript: nepakeičia nesusijusių žodžių, panašių į žodyn
 test("correctTranscript: priebalsių kaita (kaištis – kaiščiai) netaisoma", () => {
   assert.equal(correctTranscript("du kaiščiai ir trys vamzdžiai"), "du kaiščiai ir trys vamzdžiai");
 });
+
+test("correctTranscript: praleista raidė ir „reikia“ klaidos", () => {
+  assert.equal(correctTranscript("Plenas 3m"), "Plienas 3m");
+  assert.equal(correctTranscript("Rikja plenas 3m"), "reikia plienas 3m");
+});
+
+test("fixAliases: taiso tik santrumpas ir „reikia“, žodžių nespėlioja", async () => {
+  const { fixAliases } = await import("../../src/lib/vocab/correct");
+  assert.equal(fixAliases("Rikja pe ve ce vamzdžių"), "reikia PVC vamzdžių");
+  assert.equal(fixAliases("radiaturius"), "radiaturius");
+});

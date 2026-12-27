@@ -14,6 +14,8 @@ const ALIASES: [RegExp, string][] = [
   [/\bpp-r\b/gi, "PP-R"],
   [/\bel\s*e\s*di\b/gi, "LED"],
   [/\bosb\b/gi, "OSB"],
+  // „reikia“ dažnai atpažįstamas klaidingai.
+  [/\b(?:rikja|reikja|rekia|reikea|reikai|reikiai|reikija|rekja|raikia)\b/gi, "reikia"],
 ];
 
 const ENDING = /(iai|ius|ias|ios|ės|es|os|ys|is|as|us|ai|ia|io|ių|ų|ą|ę|į|ė|a|e|i|o|u)$/;
@@ -69,14 +71,29 @@ function fixWord(word: string): string {
   if (PROTECTED.some((p) => f.startsWith(p))) return word;
   // Jei jau prasideda žinomu kamienu, žodis teisingas (arba tik kitas linksnis).
   if (STEMS.some((s) => f.startsWith(s.folded))) return word;
-  const hits = STEMS.filter((s) => f.length >= s.folded.length && firstOk(f, s.folded) && lev1(f.slice(0, s.folded.length), s.folded));
+  // Žodis gali turėti viena raide daugiau, mažiau ar kitą nei kamienas („plenas“ ~ „plien-“, „vamzis“ ~ „vamzd-“).
+  const consumedFor = (st: Entry): number | null => {
+    const n = st.folded.length;
+    for (const len of [n, n - 1, n + 1]) {
+      if (f.length >= len && firstOk(f, st.folded) && lev1(f.slice(0, len), st.folded)) return len;
+    }
+    return null;
+  };
+  const hits = STEMS.map((st) => ({ st, used: consumedFor(st) })).filter((x): x is { st: Entry; used: number } => x.used !== null);
   if (hits.length === 0) return word;
-  hits.sort((a, b) => a.folded.length - b.folded.length);
+  hits.sort((a, b) => a.st.folded.length - b.st.folded.length);
   // Keli kamienai iš to paties žodžio (vamzd / vamzdz) yra tas pats; skirtingi žodžiai – nevienareikšmiška.
-  if (!hits.every((x) => x.folded.startsWith(hits[0].folded))) return word;
-  const h = hits[0];
-  const fixed = h.original + word.slice(h.folded.length);
+  if (!hits.every((x) => x.st.folded.startsWith(hits[0].st.folded))) return word;
+  const h = hits[0].st;
+  const fixed = h.original + word.slice(hits[0].used);
   return word[0] === word[0].toUpperCase() && word[0] !== word[0].toLowerCase() ? fixed[0].toUpperCase() + fixed.slice(1) : fixed;
+}
+
+/** Tik santrumpų ir „reikia“ taisymas, be žodžių atspėliojimo pagal žodyną (jis kartais sugadina teisingus žodžius). */
+export function fixAliases(text: string): string {
+  let t = text;
+  for (const [re, to] of ALIASES) t = t.replace(re, to);
+  return t;
 }
 
 export function correctTranscript(text: string): string {
