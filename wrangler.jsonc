@@ -1,6 +1,4 @@
-{
-  "preview_urls": true,
-  "previews": {
+{ 
   "name": "darboritmas",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-11",
@@ -24,5 +22,28 @@
     "LEGAL_CODE": "1537400",
     "LEGAL_ADDRESS": "Klaipėdos g. 94-6, LT-37382 Panevėžys",
     "LEGAL_EMAIL": "info@darboritmas.lt"
+  },
+"preview_urls": true,
+
+  "previews": {
+    "vars": {
+      "SITE_URL": "https://seo-preview-darboritmas.gleometra.workers.dev",
+      "TELEGRAM_BOT_USERNAME": "",
+      "PADDLE_ENV": "sandbox",
+      "PADDLE_CLIENT_TOKEN": "",
+      "PADDLE_PRICE_BAZINIS_MONTHLY": "",
+      "PADDLE_PRICE_BAZINIS_YEARLY": "",
+      "PADDLE_PRICE_PRO_MONTHLY": "",
+      "PADDLE_PRICE_PRO_YEARLY": "",
+      "PADDLE_PRICE_VERSLUI_MONTHLY": "",
+      "PADDLE_PRICE_VERSLUI_YEARLY": "",
+      "LEGAL_NAME": "Arentas Mikalčius",
+      "LEGAL_CODE": "1537400",
+      "LEGAL_ADDRESS": "Klaipėdos g. 94-6, LT-37382 Panevėžys",
+          "LEGAL_EMAIL": "info@darboritmas.lt"
+    },
+    "ai": {
+      "binding": "AI"
+    }
   }
 }
