@@ -4,7 +4,6 @@ import { useState, useTransition } from "react";
 import { Check, Trash2 } from "lucide-react";
 import MicButton from "@/components/MicButton";
 import { composeNote } from "@/lib/work/noteText";
-import { cleanDictation } from "@/lib/work/dictation";
 import { addNote, deleteNote, toggleNote } from "@/lib/work/actions";
 import type { ActionResult, NoteView } from "@/lib/work/types";
 
@@ -27,10 +26,10 @@ export default function OfficeNote({ notes }: { notes: NoteView[] }) {
       } else setError(r.error);
     });
 
-  // Balsu įrašytas tekstas išvalomas: lieka tik medžiaga ar žinutė (be „pranešk biurui“, „ee“, „viskas, ačiū“).
+  // Balsu įrašytas tekstas įrašomas taip, kaip atpažintas (be valymo ar taisymo).
   const addVoice = (raw: string) => {
     if (!raw) return;
-    const cleaned = cleanDictation(raw);
+    const cleaned = raw.trim();
     if (!cleaned) return setError("Neišgirdau, ką pranešti. Pabandykite dar kartą.");
     setError("");
     setText((prev) => (prev.trim() ? `${prev.trimEnd()}\n` : "") + cleaned);

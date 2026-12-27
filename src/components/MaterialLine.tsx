@@ -4,7 +4,6 @@ import { X } from "lucide-react";
 import MicButton from "@/components/MicButton";
 import QtyStepper from "@/components/QtyStepper";
 import { UNITS } from "@/lib/work/types";
-import { cleanDictation } from "@/lib/work/dictation";
 
 export type LineValue = { name: string; qty: string; unit: (typeof UNITS)[number] };
 
@@ -43,7 +42,7 @@ export default function MaterialLine({
           onError={onError}
           onText={(t) => {
             if (!t) return;
-            const cleaned = cleanDictation(t);
+            const cleaned = t.trim();
             if (!cleaned) return onError?.("Neišgirdau medžiagos pavadinimo. Pabandykite dar kartą.");
             onChange({ name: value.name.trim() ? `${value.name.trim()} ${cleaned}` : cleaned });
             onVoice?.();

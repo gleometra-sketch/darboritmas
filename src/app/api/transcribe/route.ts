@@ -3,7 +3,6 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { createClient } from "@/lib/supabase/server";
 import { getActionContext } from "@/lib/auth/context";
 import { PROMPT_CORE } from "@/lib/vocab/materials";
-import { fixAliases } from "@/lib/vocab/correct";
 
 // Balso atpažinimas serveryje (atsarginis būdas, kai naršyklės SpeechRecognition neveikia, pvz. iPhone + lt-LT).
 // Priima garso įrašą (POST, kūnas = garso failas), grąžina { text }.
@@ -62,7 +61,7 @@ export async function POST(req: Request) {
     try {
       const useKeyterms = (e.ELEVENLABS_USE_KEYTERMS ?? process.env.ELEVENLABS_USE_KEYTERMS) === "1";
       const text = await elevenLabs(buf, type, key, e.ELEVENLABS_STT_MODEL ?? process.env.ELEVENLABS_STT_MODEL ?? "scribe_v2", useKeyterms);
-      return NextResponse.json({ text: fixAliases(text), engine: "elevenlabs" });
+      return NextResponse.json({ text: text, engine: "elevenlabs" });
     } catch (err) {
       console.error("transcribe (elevenlabs):", err); // krentame į Workers AI
     }
@@ -71,7 +70,7 @@ export async function POST(req: Request) {
   if (!e.AI) return NextResponse.json({ error: "ai-not-configured" }, { status: 503 });
   try {
     const out = await e.AI.run(WHISPER, { audio: toBase64(buf), task: "transcribe", language: "lt" });
-    return NextResponse.json({ text: fixAliases((out.text ?? "").trim()), engine: "workers-ai" });
+    return NextResponse.json({ text: (out.text ?? "").trim(), engine: "workers-ai" });
   } catch (err) {
     console.error("transcribe (workers-ai):", err);
     return NextResponse.json({ error: "transcribe-failed" }, { status: 502 });

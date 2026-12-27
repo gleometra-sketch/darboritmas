@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic } from "lucide-react";
 import { micErrorText } from "@/lib/mic";
-import { fixAliases } from "@/lib/vocab/correct";
 
 // Atgalinis suderinamumas: anksčiau micErrorText buvo eksportuojamas iš šio failo.
 export { micErrorText };
@@ -138,7 +137,7 @@ export default function MicButton({
       const text = Array.from(e.results).map((r) => r[0]?.transcript ?? "").join(" ").trim();
       if (text) {
         heard.current = true;
-        onText(fixAliases(text));
+        onText(text);
       }
     };
     rec.onerror = (e) => {
