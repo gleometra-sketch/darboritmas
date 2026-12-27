@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import type { Metadata } from "next";
 import AppHeader from "@/components/AppHeader";
 import BottomNav from "@/components/BottomNav";
 import { AccessExpired, TrialBanner } from "@/components/AccessNotices";
@@ -7,6 +8,7 @@ import { getCarsResult } from "@/lib/cars/queries";
 import { canUse } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { robots: { index: false, follow: false, noarchive: true } };
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const ctx = await requireContext();

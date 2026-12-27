@@ -1,12 +1,26 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { siteUrl } from "@/lib/site";
 import Logo from "@/components/Logo";
 import Features from "@/components/marketing/Features";
 import Pricing from "@/components/marketing/Pricing";
 import { getLegal } from "@/lib/legal";
 
-export const metadata = {
-  title: "DarboRitmas – objektų kalendorius ir darbo laiko apskaita",
-  description: "Planuokite darbus objektuose, leiskite darbuotojams telefonu žymėti laiką ir užsakyti medžiagas. 14 dienų nemokamai, be banko kortelės.",
+export const metadata: Metadata = {
+  title: "Darbų planavimas ir darbo laiko apskaita",
+  description: "Planuokite darbus objektuose, žymėkite darbuotojų laiką telefone ir valdykite medžiagų užsakymus. Išbandykite 14 dienų nemokamai.",
+  alternates: { canonical: "/" },
+};
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "DarboRitmas",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  inLanguage: "lt-LT",
+  url: siteUrl(),
+  description: "Darbų objektuose planavimo, darbo laiko apskaitos ir medžiagų užsakymų programa komandoms.",
 };
 
 const bars = [
@@ -20,6 +34,7 @@ export default function Landing() {
   const legal = getLegal();
   return (
     <div className="bg-white text-navy">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <header className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-5 py-4 sm:px-8 sm:py-6">
         <Link href="/" aria-label="DarboRitmas – pradžia"><Logo size={40} wordmarkClassName="hidden min-[400px]:inline" /></Link>
         <nav aria-label="Pagrindinis" className="flex items-center gap-x-4 font-semibold sm:gap-x-7">

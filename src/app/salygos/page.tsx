@@ -2,7 +2,19 @@ import LegalPage, { H2 } from "@/components/legal/LegalPage";
 import { REFUND_DAYS, TRIAL_DAYS, getLegal } from "@/lib/legal";
 import { PLANS } from "@/lib/plans";
 
-export const metadata = { title: "Naudojimo sąlygos · DarboRitmas" };
+export const metadata = {
+  title: "Naudojimo sąlygos",
+  description: "DarboRitmas programos naudojimo sąlygos ir informacija apie paslaugos teikimą.",
+  alternates: { canonical: "/salygos" },
+  openGraph: {
+    type: "website" as const,
+    locale: "lt_LT",
+    url: "/salygos",
+    siteName: "DarboRitmas",
+    title: "Naudojimo sąlygos",
+    description: "DarboRitmas programos naudojimo sąlygos ir informacija apie paslaugos teikimą.",
+  },
+};
 export const dynamic = "force-dynamic"; // rekvizitai skaitomi vykdymo metu iš aplinkos kintamųjų
 
 export default function TermsPage() {

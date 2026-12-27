@@ -3,13 +3,32 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import PromoCapture from "@/components/PromoCapture";
 import RegisterSW from "@/components/RegisterSW";
+import { siteUrl } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 const grotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], weight: ["500", "700"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "DarboRitmas",
-  description: "Darbo objektų kalendorius, darbo laiko apskaita ir medžiagų užsakymai komandoms, dirbančioms objektuose.",
+  metadataBase: new URL(siteUrl()),
+  title: {
+    default: "Darbų planavimas ir darbo laiko apskaita | DarboRitmas",
+    template: "%s | DarboRitmas",
+  },
+  description: "Planuokite darbus objektuose, apskaitykite komandos darbo laiką ir valdykite medžiagų užsakymus vienoje programoje.",
+  applicationName: "DarboRitmas",
+  openGraph: {
+    type: "website",
+    locale: "lt_LT",
+    url: "/",
+    siteName: "DarboRitmas",
+    title: "Darbų planavimas ir darbo laiko apskaita | DarboRitmas",
+    description: "Planuokite darbus objektuose, apskaitykite komandos darbo laiką ir valdykite medžiagų užsakymus vienoje programoje.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Darbų planavimas ir darbo laiko apskaita | DarboRitmas",
+    description: "Planuokite darbus objektuose, apskaitykite komandos darbo laiką ir valdykite medžiagų užsakymus vienoje programoje.",
+  },
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "DarboRitmas", statusBarStyle: "black-translucent" },
   icons: {

@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import AuthShell from "@/components/auth/AuthShell";
 import { CreateCompanyForm } from "@/components/auth/Forms";
 import { requireContext } from "@/lib/auth/context";
 import { signOut } from "@/lib/auth/actions";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function CreateCompanyPage() {
   const ctx = await requireContext();
