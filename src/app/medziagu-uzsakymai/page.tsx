@@ -9,6 +9,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/medziagu-uzsakymai",
   },
+  openGraph: {
+    type: "website",
+    locale: "lt_LT",
+    url: "/medziagu-uzsakymai",
+    siteName: "DarboRitmas",
+    title: "Medžiagų užsakymas objektams ir darbuotojams | DarboRitmas",
+    description:
+      "Registruokite medžiagų poreikį objektuose, nurodykite kiekius ir matavimo vienetus, o biure valdykite darbuotojų pateiktus prašymus.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Medžiagų užsakymas objektams ir darbuotojams | DarboRitmas",
+    description:
+      "Registruokite medžiagų poreikį objektuose, nurodykite kiekius ir matavimo vienetus, o biure valdykite darbuotojų pateiktus prašymus.",
+  },
 };
 
 const pageSchema = {

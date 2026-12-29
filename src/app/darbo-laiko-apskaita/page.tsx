@@ -9,8 +9,22 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/darbo-laiko-apskaita",
   },
+  openGraph: {
+    type: "website",
+    locale: "lt_LT",
+    url: "/darbo-laiko-apskaita",
+    siteName: "DarboRitmas",
+    title: "Darbo laiko apskaitos programa darbuotojams | DarboRitmas",
+    description:
+      "Žymėkite darbuotojų darbo pradžią, pertraukas ir pabaigą telefone. Apskaitykite darbo valandas pagal dienas, savaites ir mėnesius.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Darbo laiko apskaitos programa darbuotojams | DarboRitmas",
+    description:
+      "Žymėkite darbuotojų darbo pradžią, pertraukas ir pabaigą telefone. Apskaitykite darbo valandas pagal dienas, savaites ir mėnesius.",
+  },
 };
-
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",

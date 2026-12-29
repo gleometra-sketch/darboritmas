@@ -9,6 +9,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/darbu-planavimas",
   },
+  openGraph: {
+    type: "website",
+    locale: "lt_LT",
+    url: "/darbu-planavimas",
+    siteName: "DarboRitmas",
+    title: "Darbų planavimo programa objektams ir komandoms | DarboRitmas",
+    description:
+      "Planuokite darbus objektuose, priskirkite užduotis darbuotojams ir matykite komandos užimtumą viename kalendoriuje.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Darbų planavimo programa objektams ir komandoms | DarboRitmas",
+    description:
+      "Planuokite darbus objektuose, priskirkite užduotis darbuotojams ir matykite komandos užimtumą viename kalendoriuje.",
+  },
 };
 
 const pageSchema = {
