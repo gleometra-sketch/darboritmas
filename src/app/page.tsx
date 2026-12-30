@@ -76,6 +76,22 @@ export default function Landing() {
           </div>
         </section>
 
+        <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8" aria-labelledby="sprendimai">
+          <h2 id="sprendimai" className="font-display text-3xl font-bold">DarboRitmo sprendimai</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {[
+              { href: "/darbu-planavimas", title: "Darbų planavimas", text: "Planuokite darbus objektuose ir priskirkite užduotis darbuotojams." },
+              { href: "/darbo-laiko-apskaita", title: "Darbo laiko apskaita", text: "Fiksuokite darbo pradžią, pertraukas ir dirbtas valandas." },
+              { href: "/medziagu-uzsakymai", title: "Medžiagų užsakymai", text: "Peržiūrėkite objektų medžiagų poreikius ir jų būsenas." },
+            ].map((item) => (
+              <Link key={item.href} href={item.href} className="rounded-2xl border border-slate-200 p-6 hover:border-accent">
+                <h3 className="text-xl font-bold">{item.title}</h3>
+                <p className="mt-2 leading-relaxed text-slate-600">{item.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <Features />
         <Pricing />
 
