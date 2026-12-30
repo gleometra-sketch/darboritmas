@@ -144,7 +144,28 @@ export default function MedziaguUzsakymaiPage() {
             </p>
           </div>
         </section>
-
+<section className="px-5 py-12 sm:px-8">
+  <div className="mx-auto max-w-[1100px]">
+    <h2 className="font-display text-2xl font-bold sm:text-3xl">
+      Kitos DarboRitmo galimybės
+    </h2>
+    <div className="mt-5">
+      <Link
+        href="/darbo-laiko-apskaita"
+        className="block rounded-2xl border border-slate-200 p-6 hover:border-accent"
+      >
+        <h3 className="font-bold">Darbuotojų darbo laiko apskaita</h3>
+        <p className="mt-2 leading-relaxed text-slate-600">
+          Apskaitykite darbo pradžią, pertraukas ir pabaigą,
+          peržiūrėkite komandos darbo valandas.
+        </p>
+        <span className="mt-4 inline-block font-semibold text-accent">
+          Sužinoti daugiau →
+        </span>
+      </Link>
+    </div>
+  </div>
+</section>
         <section className="px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-[1100px]">
             <div className="max-w-[760px]">

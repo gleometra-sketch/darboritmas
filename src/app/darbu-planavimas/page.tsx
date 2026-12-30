@@ -144,7 +144,41 @@ export default function DarbuPlanavimasPage() {
             </p>
           </div>
         </section>
-
+<section className="px-5 py-12 sm:px-8">
+  <div className="mx-auto max-w-[1100px]">
+    <h2 className="font-display text-2xl font-bold sm:text-3xl">
+      Susijusios DarboRitmo funkcijos
+    </h2>
+    <div className="mt-5 grid gap-4 md:grid-cols-2">
+      <Link
+        href="/darbo-laiko-apskaita"
+        className="rounded-2xl border border-slate-200 p-6 hover:border-accent"
+      >
+        <h3 className="font-bold">Darbo laiko apskaita</h3>
+        <p className="mt-2 leading-relaxed text-slate-600">
+          Žymėkite darbuotojų darbo laiką, pertraukas ir peržiūrėkite
+          darbo valandų istoriją.
+        </p>
+        <span className="mt-4 inline-block font-semibold text-accent">
+          Sužinoti daugiau →
+        </span>
+      </Link>
+      <Link
+        href="/medziagu-uzsakymai"
+        className="rounded-2xl border border-slate-200 p-6 hover:border-accent"
+      >
+        <h3 className="font-bold">Medžiagų užsakymai</h3>
+        <p className="mt-2 leading-relaxed text-slate-600">
+          Registruokite medžiagų poreikį objektuose ir valdykite
+          darbuotojų pateiktus prašymus.
+        </p>
+        <span className="mt-4 inline-block font-semibold text-accent">
+          Sužinoti daugiau →
+        </span>
+      </Link>
+    </div>
+  </div>
+</section>
         <section className="px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-[1100px]">
             <div className="max-w-[760px]">

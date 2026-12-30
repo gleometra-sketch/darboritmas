@@ -143,7 +143,28 @@ export default function DarboLaikoApskaitaPage() {
             </p>
           </div>
         </section>
-
+<section className="px-5 py-12 sm:px-8">
+  <div className="mx-auto max-w-[1100px]">
+    <h2 className="font-display text-2xl font-bold sm:text-3xl">
+      Kitos DarboRitmo galimybės
+    </h2>
+    <div className="mt-5">
+      <Link
+        href="/medziagu-uzsakymai"
+        className="block rounded-2xl border border-slate-200 p-6 hover:border-accent"
+      >
+        <h3 className="font-bold">Medžiagų užsakymai objektams</h3>
+        <p className="mt-2 leading-relaxed text-slate-600">
+          Valdykite darbuotojų pateiktus medžiagų poreikius, kiekius
+          ir užsakymų informaciją vienoje vietoje.
+        </p>
+        <span className="mt-4 inline-block font-semibold text-accent">
+          Sužinoti daugiau →
+        </span>
+      </Link>
+    </div>
+  </div>
+</section>
         <section className="px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-[1100px]">
             <div className="max-w-[760px]">
