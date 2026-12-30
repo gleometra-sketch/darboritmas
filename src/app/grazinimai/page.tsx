@@ -1,7 +1,19 @@
 import LegalPage, { H2 } from "@/components/legal/LegalPage";
 import { REFUND_DAYS, getLegal } from "@/lib/legal";
 
-export const metadata = { title: "Atšaukimas ir grąžinimai · DarboRitmas" };
+export const metadata = {
+  title: "Atšaukimas ir grąžinimai",
+  description: "DarboRitmas prenumeratos atšaukimo ir pinigų grąžinimo sąlygos.",
+  alternates: { canonical: "/grazinimai" },
+  openGraph: {
+    type: "website" as const,
+    locale: "lt_LT",
+    url: "/grazinimai",
+    siteName: "DarboRitmas",
+    title: "Atšaukimas ir grąžinimai",
+    description: "DarboRitmas prenumeratos atšaukimo ir pinigų grąžinimo sąlygos.",
+  },
+};
 export const dynamic = "force-dynamic";
 
 export default function RefundPage() {

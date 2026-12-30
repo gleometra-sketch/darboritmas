@@ -6,43 +6,43 @@ export type Feature = { title: string; text: string; tone: "blue" | "red" };
 
 export const FEATURES: Feature[] = [
   {
-    title: "Objektai ir darbai",
-    text: "Biuras sukuria objektus ir darbus su užduočių sąrašu, paskiria darbuotoją ir datą. Darbuotojas telefone mato adresą su nuoroda į žemėlapį, užsakymo numerį ir atliktų punktų eigą.",
+    title: "Objektų ir darbų valdymas",
+    text: "Kurkite darbų objektus ir užduotis, priskirkite darbuotojus bei darbų atlikimo datas. Darbuotojai telefone mato objekto adresą su nuoroda į žemėlapį, užsakymo numerį ir atliktų užduočių eigą.",
     tone: "blue",
   },
   {
-    title: "Kalendorius",
-    text: "Mėnesio ir savaitės vaizdas rodo, kiek darbų kiekvieną dieną. Darbą galima perkelti į kitą dieną, o darbai be datos laukia atskirame sąraše.",
+    title: "Darbų planavimo kalendorius",
+    text: "Mėnesio ir savaitės kalendoriuje matykite, kiek darbų suplanuota kiekvienai dienai. Perkelkite darbus į kitą dieną, o darbus be nustatytos datos patogiai raskite atskirame sąraše.",
     tone: "red",
   },
   {
-    title: "Darbo laikas telefone",
-    text: "Pradėti, pertrauka, tęsti, baigti. Laiką fiksuoja serveris, todėl dvigubas paspaudimas nieko nesugadina, o tas pats laikmatis matomas ir telefone, ir kompiuteryje. Nedirbama diena pažymima vienu paspaudimu.",
+    title: "Darbo laiko apskaita telefone",
+    text: "Darbuotojai telefone gali pradėti darbą, pažymėti pertrauką, tęsti ir užbaigti darbo laiką. Įrašus fiksuoja serveris, o laikmačio būsena matoma telefone ir kompiuteryje. Nedirbama diena pažymima vienu paspaudimu.",
     tone: "blue",
   },
   {
-    title: "Valandos ir atlyginimas",
-    text: "Šiandien, savaitė ir mėnuo be pertraukų, mėnesių istorija ir atlyginimo skaičiuoklė pagal valandinį įkainį. Įkainis lieka tik darbuotojo įrenginyje.",
+    title: "Darbo valandos ir atlyginimo skaičiavimas",
+    text: "Peržiūrėkite dirbtas valandas už dieną, savaitę ar mėnesį, patikrinkite ankstesnių mėnesių istoriją ir apskaičiuokite atlyginimą pagal valandinį įkainį. Valandinis įkainis saugomas tik darbuotojo įrenginyje.",
     tone: "red",
   },
   {
-    title: "Medžiagų užsakymai",
-    text: "Darbuotojas vienu prašymu surašo kelias medžiagas su kiekiu, vienetu ir objektu. Biuras mato bendrą sąrašą, filtruoja, taiso kiekius ir žymi „Nupirkta“, o istorija išlieka.",
+    title: "Medžiagų užsakymas objektams",
+    text: "Darbuotojai gali vienu prašymu pateikti kelių reikalingų medžiagų sąrašą, nurodyti kiekius, matavimo vienetus ir objektą. Biuras mato bendrą užsakymų sąrašą, gali filtruoti prašymus, koreguoti kiekius ir pažymėti medžiagas kaip nupirktas.",
     tone: "blue",
   },
   {
-    title: "Pastaba biurui",
-    text: "Darbuotojas parašo arba padiktuoja pastabą tiesiai prie darbo, o biuras nebeskambina ir nebeieško žinučių.",
+    title: "Pastabos ir informacija prie darbų",
+    text: "Darbuotojai gali parašyti arba padiktuoti pastabą tiesiai prie konkretaus darbo. Biuras mato su užduotimi susijusią informaciją vienoje vietoje, todėl sumažėja poreikis ieškoti žinučių ar skambinti dėl detalių.",
     tone: "red",
   },
   {
-    title: "Valdymas biure",
-    text: "Administratorius tvarko objektus, kviečia darbuotojus, keičia vaidmenis ir pataiso darbo laiko įrašus, jei kas nors pamiršo paspausti „Baigti“.",
+    title: "Darbuotojų ir įmonės darbų valdymas",
+    text: "Administratorius gali tvarkyti objektus, kviesti darbuotojus, keisti jų vaidmenis ir koreguoti darbo laiko įrašus, pavyzdžiui, jei darbuotojas pamiršo paspausti darbo pabaigos mygtuką.",
     tone: "blue",
   },
   {
-    title: "Kiekvienos įmonės duomenys atskirti",
-    text: "Įmonė mato tik savo objektus, darbus ir valandas. Duomenys saugomi serveryje, o ne tik telefono atmintyje.",
+    title: "Atskiri kiekvienos įmonės duomenys",
+    text: "Kiekviena įmonė mato tik savo objektus, darbus ir darbuotojų darbo valandas. Duomenys saugomi serveryje, todėl jie nėra priklausomi vien nuo telefono atminties.",
     tone: "red",
   },
 ];

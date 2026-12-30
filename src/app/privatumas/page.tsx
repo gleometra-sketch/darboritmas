@@ -1,7 +1,19 @@
 import LegalPage, { H2 } from "@/components/legal/LegalPage";
 import { getLegal } from "@/lib/legal";
 
-export const metadata = { title: "Privatumo politika · DarboRitmas" };
+export const metadata = {
+  title: "Privatumo politika",
+  description: "Informacija apie tai, kaip DarboRitmas tvarko paskyros ir paslaugos naudojimo duomenis.",
+  alternates: { canonical: "/privatumas" },
+  openGraph: {
+    type: "website" as const,
+    locale: "lt_LT",
+    url: "/privatumas",
+    siteName: "DarboRitmas",
+    title: "Privatumo politika",
+    description: "Informacija apie tai, kaip DarboRitmas tvarko paskyros ir paslaugos naudojimo duomenis.",
+  },
+};
 export const dynamic = "force-dynamic";
 
 export default function PrivacyPage() {

@@ -6,9 +6,9 @@ export default function Pricing() {
   return (
     <section id="kainos" className="scroll-mt-4 bg-surface">
       <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8 sm:py-24">
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-[44px]">Abonementai</h2>
+        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-[44px]">Darbų planavimo programos kainos</h2>
         <p className="mb-8 mt-3 max-w-2xl text-lg text-muted sm:mb-12">
-          14 dienų išbandykite nemokamai su Pro plano funkcijomis, be banko kortelės. Kaina už vieną darbuotoją, be PVM. Planą keiskite bet kada.
+          Išbandykite darbų planavimo ir darbo laiko apskaitos programą 14 dienų nemokamai. Gaukite Pro plano funkcijas nepridėdami banko kortelės. Mokestis skaičiuojamas vienam darbuotojui, kainos nurodytos be PVM.
         </p>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] items-stretch gap-6">
           {PLANS.map((p) => (
@@ -31,7 +31,7 @@ export default function Pricing() {
                   p.highlight ? "bg-brand-red text-white hover:bg-[#b8241a]" : "border-2 border-accent text-accent hover:bg-accent-soft"
                 }`}
               >
-                Išbandyti nemokamai
+                Išbandyti programą nemokamai
               </Link>
             </div>
           ))}

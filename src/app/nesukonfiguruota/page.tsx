@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import AuthShell from "@/components/auth/AuthShell";
+
+export const metadata: Metadata = { robots: { index: false, follow: false, noarchive: true } };
 
 export default function NotConfigured() {
   return (

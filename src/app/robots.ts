@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
 
-/** Leidžiame ieškikliams ir Paddle tikrintuvui matyti viešus puslapius; programos vidus ir API neindeksuojami. */
+/** Robots.txt nėra prieigos kontrolė; jautrūs maršrutai apsaugomi autentifikacija ir noindex metaduomenimis. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: ["/", "/salygos", "/grazinimai", "/privatumas", "/registracija", "/prisijungimas"], disallow: ["/api/", "/d/", "/sms", "/valdymas", "/darbai"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/d/", "/sms"] }],
     sitemap: `${siteUrl()}/sitemap.xml`,
   };
 }
