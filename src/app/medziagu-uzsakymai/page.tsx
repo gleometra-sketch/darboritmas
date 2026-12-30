@@ -17,12 +17,21 @@ export const metadata: Metadata = {
     title: "Medžiagų užsakymas objektams ir darbuotojams | DarboRitmas",
     description:
       "Registruokite medžiagų poreikį objektuose, nurodykite kiekius ir matavimo vienetus, o biure valdykite darbuotojų pateiktus prašymus.",
+    images: [
+      {
+        url: "/og/darboritmas-og-1200x630.png",
+        width: 1200,
+        height: 630,
+        alt: "DarboRitmas – modernus sprendimas statybų ir remonto verslui",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Medžiagų užsakymas objektams ir darbuotojams | DarboRitmas",
     description:
       "Registruokite medžiagų poreikį objektuose, nurodykite kiekius ir matavimo vienetus, o biure valdykite darbuotojų pateiktus prašymus.",
+    images: ["/og/darboritmas-og-1200x630.png"],
   },
 };
 

@@ -17,12 +17,21 @@ export const metadata: Metadata = {
     title: "Darbo laiko apskaitos programa darbuotojams | DarboRitmas",
     description:
       "Žymėkite darbuotojų darbo pradžią, pertraukas ir pabaigą telefone. Apskaitykite darbo valandas pagal dienas, savaites ir mėnesius.",
+    images: [
+      {
+        url: "/og/darboritmas-og-1200x630.png",
+        width: 1200,
+        height: 630,
+        alt: "DarboRitmas – modernus sprendimas statybų ir remonto verslui",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Darbo laiko apskaitos programa darbuotojams | DarboRitmas",
     description:
       "Žymėkite darbuotojų darbo pradžią, pertraukas ir pabaigą telefone. Apskaitykite darbo valandas pagal dienas, savaites ir mėnesius.",
+    images: ["/og/darboritmas-og-1200x630.png"],
   },
 };
 const pageSchema = {
