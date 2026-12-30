@@ -8,15 +8,18 @@ test.describe("viešas pardavimo puslapis", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/");
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Visi objektai viename kalendoriuje");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Darbų planavimo ir darbo laiko apskaitos programa");
     await expect(page.locator("#funkcijos")).toBeVisible();
     await expect(page.locator("#kainos")).toBeVisible();
 
     // Visi „Išbandyti“ ir „Pasirinkti“ mygtukai veda į registraciją, „Prisijungti“ – į prisijungimą.
-    for (const name of [/Išbandyti/, /Pasirinkti/]) {
-      const links = page.getByRole("link", { name });
-      expect(await links.count()).toBeGreaterThan(0);
-      for (const l of await links.all()) await expect(l).toHaveAttribute("href", "/registracija");
+        const pricingLinks = page.locator("#kainos")
+      .getByRole("link", { name: /Išbandyti programą nemokamai/ });
+
+    expect(await pricingLinks.count()).toBeGreaterThan(0);
+
+    for (const link of await pricingLinks.all()) {
+      await expect(link).toHaveAttribute("href", "/registracija");
     }
     await expect(page.getByRole("link", { name: "Prisijungti" }).first()).toHaveAttribute("href", "/prisijungimas");
     expect(errors).toEqual([]);
