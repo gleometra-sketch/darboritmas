@@ -9,6 +9,11 @@ const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter",
 const grotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], weight: ["500", "700"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
+    verification: {
+    other: {
+      "msvalidate.01": "71152C42870B28F7624AC69D3A7E06B6",
+    },
+  },
   metadataBase: new URL(siteUrl()),
   title: {
     default: "Darbų planavimas ir darbo laiko apskaita | DarboRitmas",
